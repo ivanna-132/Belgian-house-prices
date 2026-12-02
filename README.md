@@ -22,6 +22,13 @@ pip install -r requirements.txt
 python src/download_data.py
 ```
 
+## Analyses
+
+Run `python src/analysis.py` to reproduce everything.
+
+1. **Linear trend.** Least-squares regression `price = a + b·(year − 2010)` per region. The slope `b` is the average price increase in € per year. Results: `results/analysis1_linear_trend.csv`, figure: `figures/fig1_price_trends.pdf`.
+2. **Inflation adjustment.** Prices are converted to 2026 euros with the CPI (`real price = price × CPI(2026 Q2) / CPI(t)`), and the 2010 and 2025 yearly averages are compared. Results: `results/analysis2_inflation_adjusted.csv`, figure: `figures/fig2_prices_vs_inflation.pdf`.
+
 ## Status
 
-🚧 Work in progress: analyses, figures and website will follow.
+🚧 Work in progress: interpretation and website will follow.
