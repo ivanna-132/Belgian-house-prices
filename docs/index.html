@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belgian house prices 2010–2026</title>
+<style>
+  :root { --text:#222; --muted:#666; --bg:#fafaf8; --card:#fff; --line:#e5e5e0; --accent:#c0392b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--text); background:var(--bg); line-height:1.6; }
+  main { max-width:780px; margin:0 auto; padding:40px 16px 60px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 6px; }
+  h2 { font-size:1.3rem; margin:40px 0 10px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .sub { color:var(--muted); margin:0 0 30px; }
+  .question { background:var(--card); border-left:4px solid var(--accent); padding:14px 18px; font-size:1.1rem; }
+  figure { margin:20px 0; background:var(--card); border:1px solid var(--line); padding:10px; }
+  figure img { width:100%; height:auto; display:block; }
+  figcaption { font-size:.9rem; color:var(--muted); margin-top:6px; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; background:var(--card); }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  .table-wrap { overflow-x:auto; }
+  code { background:#eee; padding:1px 4px; border-radius:3px; font-size:.9em; }
+  footer { margin-top:50px; color:var(--muted); font-size:.85rem; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Are Belgian houses really getting more expensive?</h1>
+  <p class="sub">House prices in Flanders, Wallonia and Brussels, 2010–2026 · Project for Advanced Mathematics for Business and Technology</p>
+
+  <p class="question"><strong>My question:</strong> How did house prices change in Belgium's three regions since 2010, and did they go up faster than inflation?</p>
+
+  <h2>Why I chose this</h2>
+  <p>Everybody around me says that buying a house in Belgium is getting impossible. But prices of everything go up, so I wanted to check with real data if houses really became more expensive, or if it is mostly inflation. I also wanted to see if the three regions are different.</p>
+
+  <h2>Data</h2>
+  <p>I used two open datasets from <a href="https://statbel.fgov.be">Statbel</a>, the Belgian statistical office:</p>
+  <ul>
+    <li><strong>Real estate prices</strong>: the median price of houses sold in each region, every quarter from 2010 Q1 to 2026 Q2 (198 rows, about 1.4 million sales in total).</li>
+    <li><strong>Consumer price index (CPI)</strong>: shows how prices in general (food, energy, rent…) change over time. I use it to measure inflation.</li>
+  </ul>
+  <p>I use the <em>median</em> price and not the average, because a few very expensive houses would push the average up.</p>
+
+  <h2>Analysis 1: linear trend</h2>
+  <p>For each region I fitted a straight line through the quarterly prices with least squares regression:
+  <code>price = a + b · (year − 2010)</code>. The slope <em>b</em> tells how many euros the median house gets more expensive every year. R² (between 0 and 1) tells how well the line fits the points.</p>
+  <figure>
+    <img src="img/fig1_price_trends.png" alt="Median house price per quarter in Brussels, Flanders and Wallonia with linear trend lines">
+    <figcaption>Figure 1. Median house price per quarter with the fitted linear trend.</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <tr><th>Region</th><th>a (≈ price in 2010)</th><th>b (€ per year)</th><th>R²</th></tr>
+    <tr><td>Brussels</td><td>€297,031</td><td>+€14,768</td><td>0.91</td></tr>
+    <tr><td>Flanders</td><td>€182,513</td><td>+€9,947</td><td>0.94</td></tr>
+    <tr><td>Wallonia</td><td>€125,909</td><td>+€5,790</td><td>0.87</td></tr>
+  </table></div>
+
+  <h2>Analysis 2: correcting for inflation</h2>
+  <p>A house that costs more in euros is not automatically "more expensive", because everything else also got more expensive. So I converted every price into euros of 2026 with
+  <code>real price = price × CPI(2026 Q2) / CPI(that quarter)</code>. Then I compared the average of 2010 with the average of 2025 (whole years, so one strange quarter does not change the result).</p>
+  <figure>
+    <img src="img/fig2_prices_vs_inflation.png" alt="Index of house prices per region compared with the consumer price index, 2010 Q1 = 100">
+    <figcaption>Figure 2. House prices and consumer prices, all set to 100 in 2010 Q1.</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <tr><th>Region</th><th>Avg. price 2010</th><th>Avg. price 2025</th><th>Change in €</th><th>Change after inflation</th></tr>
+    <tr><td>Flanders</td><td>€200,250</td><td>€347,125</td><td>+73.3%</td><td>+19.0%</td></tr>
+    <tr><td>Wallonia</td><td>€139,750</td><td>€237,250</td><td>+69.8%</td><td>+16.6%</td></tr>
+    <tr><td>Brussels</td><td>€325,750</td><td>€526,635</td><td>+61.7%</td><td>+11.0%</td></tr>
+    <tr><td><em>Inflation (CPI)</em></td><td colspan="3"></td><td><em>+45.7%</em></td></tr>
+  </table></div>
+
+  <h2>What this means</h2>
+  <p>Yes, houses in Belgium went up faster than inflation, in all three regions. But a big part of the increase in euros is just inflation: prices in general went up by about 46% between 2010 and 2025. After correcting for that, a house became about 19% more expensive in Flanders, 17% in Wallonia and 11% in Brussels. That is roughly 1% per year.</p>
+  <p>What surprised me is Brussels. It is by far the most expensive region and it adds the most euros per year, but in percent it grew the slowest. Flanders grew the fastest. The gap in euros between regions is getting bigger: in 2010 a house in Brussels cost about €186,000 more than in Wallonia, in 2025 about €289,000 more.</p>
+  <p>For people who want to buy a house this means that houses become harder to afford if salaries only follow inflation. Also, the straight line fits well (R² 0.87 to 0.94), but the points after 2020 are mostly above the line, so prices went up faster in the last years.</p>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>The median price does not take into account the size or condition of the house.</li>
+    <li>A straight line is a simplification: prices went up faster after 2020 than before.</li>
+    <li>Regions are big; prices inside one region can be very different (city vs. countryside).</li>
+  </ul>
+
+  <footer>
+    Code and data: <a href="https://github.com/ivanna-132/belgian-house-prices">github.com/ivanna-132/belgian-house-prices</a> · Data: Statbel (Belgian statistical office)
+  </footer>
+</main>
+</body>
+</html>
