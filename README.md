@@ -58,3 +58,5 @@ Inflation (CPI) between 2010 and 2025: **+45.7%**.
 ├── figures/     figures as PDF
 └── docs/        website (GitHub Pages): index.html + img/
 ```
+
+Author: Ivanna Levytska
