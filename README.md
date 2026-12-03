@@ -2,7 +2,7 @@
 
 Project for the course *Advanced Mathematics for Business and Technology*.
 
-🌐 **Website:** https://ivanna-132.github.io/belgian-house-prices/
+🌐 **Website:** https://ivanna-132.github.io/Belgian-house-prices/
 
 ## Research question
 
